@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convertir SRT a Texto Gratis — ByteCode Insight</title>
+  <meta name="description" content="Extrae el texto de archivos de subtitulos SRT. Elimina timestamps y numeracion. Descarga el texto limpio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="nav.cta">Ver herramientas</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+        <span data-i18n="tool.badge">Herramienta gratuita</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        SRT <span class="gradient-text">a Texto</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto" data-i18n="srt.sub">Convierte archivos de subtitulos SRT a texto puro. Elimina timestamps, numeros y formato SRT.</p>
+    </div>
+
+    <!-- Tool panel -->
+    <div class="tool-panel rounded-2xl p-8">
+
+      <!-- Drop zone -->
+      <div id="drop-zone" class="border-2 border-dashed border-slate-700 rounded-xl p-10 text-center cursor-pointer hover:border-purple-500 transition-colors mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-600 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+        <p class="text-slate-300 font-medium mb-1" data-i18n="srt.drop.h">Arrastra tu archivo SRT aqui</p>
+        <p class="text-slate-500 text-sm mb-4" data-i18n="srt.drop.hint">o haz clic para seleccionar</p>
+        <button id="btn-pick" class="btn-secondary text-white text-sm font-medium px-5 py-2 rounded-lg" data-i18n="srt.pick">Seleccionar archivo SRT</button>
+        <input id="file-input" type="file" accept=".srt,.vtt,.ass,.ssa" class="hidden" />
+      </div>
+
+      <!-- Options -->
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="srt.join.label">Unir lineas</label>
+          <select id="join-mode" class="form-input w-full rounded-xl px-4 py-3">
+            <option value="newline" data-i18n-opt="srt.join.newline">Una por linea</option>
+            <option value="space" data-i18n-opt="srt.join.space">Unidas con espacio</option>
+            <option value="paragraph" data-i18n-opt="srt.join.paragraph">Parrafos</option>
+          </select>
+        </div>
+        <div class="flex flex-col justify-end">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="rm-html" type="checkbox" checked class="accent-purple-500 w-4 h-4" />
+            <span class="text-sm text-slate-300" data-i18n="srt.rmhtml">Eliminar etiquetas HTML</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Convert button -->
+      <button id="btn-convert" class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl mb-6 hidden" data-i18n="srt.btn">
+        Extraer texto
+      </button>
+
+      <!-- Output -->
+      <div id="output-wrap" class="hidden">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-white font-semibold text-sm" data-i18n="srt.result">Texto extraido</h3>
+          <span class="text-slate-500 text-xs" id="word-count"></span>
+        </div>
+        <textarea id="output-text" rows="12" class="form-input w-full rounded-xl px-4 py-3 resize-y text-sm" readonly></textarea>
+        <div class="flex gap-3 mt-4">
+          <button id="btn-copy" class="btn-secondary text-white font-medium px-5 py-2.5 rounded-xl flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            <span data-i18n="srt.copy">Copiar texto</span>
+          </button>
+          <button id="btn-download" class="btn-primary text-white font-medium px-5 py-2.5 rounded-xl flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <span data-i18n="srt.download">Descargar .txt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="mt-12 prose-custom">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">Para que convertir SRT a texto?</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">Los archivos SRT contienen subtitulos con timestamps y numeracion que dificultan su lectura como texto. Esta herramienta extrae solo el contenido hablado, ideal para crear transcripciones, entrenar modelos de lenguaje, o reutilizar el guion de un video.</p>
+      <p class="text-slate-400 leading-relaxed">Compatible con archivos SRT, VTT y otros formatos comunes de subtitulos. Todo el procesamiento ocurre en tu navegador.</p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">&copy; 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+const btnPick = document.getElementById('btn-pick');
+const btnConvert = document.getElementById('btn-convert');
+const btnCopy = document.getElementById('btn-copy');
+const btnDownload = document.getElementById('btn-download');
+const outputWrap = document.getElementById('output-wrap');
+const outputText = document.getElementById('output-text');
+const wordCount = document.getElementById('word-count');
+const joinMode = document.getElementById('join-mode');
+const rmHtml = document.getElementById('rm-html');
+
+let rawSRT = '';
+let fileName = '';
+
+btnPick.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+dropZone.addEventListener('click', () => fileInput.click());
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) loadFile(fileInput.files[0]);
+});
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-purple-500'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-purple-500'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('border-purple-500');
+  if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+});
+
+function loadFile(file) {
+  fileName = file.name.replace(/\.(srt|vtt|ass|ssa)$/i, '');
+  const reader = new FileReader();
+  reader.onload = e => {
+    rawSRT = e.target.result;
+    btnConvert.classList.remove('hidden');
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function parseSRT(text) {
+  text = text.replace(/^﻿/, '');
+  text = text.replace(/^WEBVTT[^\n]*\n?/, '');
+
+  const blocks = text.split(/\n\s*\n/);
+  const lines = [];
+
+  for (const block of blocks) {
+    const blockLines = block.trim().split('\n');
+    const textLines = blockLines.filter(line => {
+      const l = line.trim();
+      if (!l) return false;
+      if (/^\d+$/.test(l)) return false;
+      if (/\d{2}:\d{2}[:\.,]\d+\s*-->\s*\d{2}:\d{2}[:\.,]\d+/.test(l)) return false;
+      if (/^NOTE\s/.test(l)) return false;
+      if (/^STYLE\s/.test(l)) return false;
+      return true;
+    });
+    if (textLines.length) lines.push(...textLines);
+  }
+
+  return lines;
+}
+
+btnConvert.addEventListener('click', () => {
+  if (!rawSRT) return;
+  let lines = parseSRT(rawSRT);
+
+  if (rmHtml.checked) {
+    lines = lines.map(l => l.replace(/<[^>]*>/g, ''));
+  }
+
+  lines = lines.map(l => l.trim()).filter(Boolean);
+
+  let result;
+  const mode = joinMode.value;
+  if (mode === 'space') {
+    result = lines.join(' ');
+  } else if (mode === 'paragraph') {
+    const paragraphs = [];
+    for (let i = 0; i < lines.length; i += 4) {
+      paragraphs.push(lines.slice(i, i + 4).join(' '));
+    }
+    result = paragraphs.join('\n\n');
+  } else {
+    result = lines.join('\n');
+  }
+
+  outputText.value = result;
+  const words = result.split(/\s+/).filter(Boolean).length;
+  wordCount.textContent = words + ' ' + (window.T ? window.T('srt.words') : 'palabras');
+  outputWrap.classList.remove('hidden');
+});
+
+btnCopy.addEventListener('click', () => {
+  navigator.clipboard.writeText(outputText.value).then(() => {
+    const span = btnCopy.querySelector('span');
+    const orig = span.textContent;
+    span.textContent = 'Copiado';
+    setTimeout(() => { span.textContent = orig; }, 2000);
+  });
+});
+
+btnDownload.addEventListener('click', () => {
+  const blob = new Blob([outputText.value], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (fileName || 'transcripcion') + '.txt';
+  a.click();
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limpiar Transcripcion Gratis — ByteCode Insight</title>
+  <meta name="description" content="Elimina timestamps de transcripciones de YouTube, Whisper y otras herramientas. Obtén texto limpio y legible." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="nav.cta">Ver herramientas</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span data-i18n="tool.badge">Herramienta gratuita</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        Limpiar <span class="gradient-text">Transcripcion</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto" data-i18n="clean.sub">Elimina timestamps y formato de transcripciones automaticas. Obtén texto limpio listo para usar.</p>
+    </div>
+
+    <!-- Tool panel -->
+    <div class="tool-panel rounded-2xl p-8">
+
+      <!-- Format selector -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="clean.format.label">Formato de origen</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="format-btns">
+          <button class="format-btn active px-3 py-2 rounded-lg text-sm font-medium border border-purple-500 bg-purple-500/10 text-purple-300" data-format="youtube">YouTube</button>
+          <button class="format-btn px-3 py-2 rounded-lg text-sm font-medium border border-slate-700 text-slate-400 hover:border-slate-500" data-format="bracket">Bracket [0:00]</button>
+          <button class="format-btn px-3 py-2 rounded-lg text-sm font-medium border border-slate-700 text-slate-400 hover:border-slate-500" data-format="whisper">Whisper</button>
+          <button class="format-btn px-3 py-2 rounded-lg text-sm font-medium border border-slate-700 text-slate-400 hover:border-slate-500" data-format="auto" data-i18n="clean.format.auto">Auto-detectar</button>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="clean.input.label">Transcripcion original</label>
+        <textarea id="input-text" rows="8" class="form-input w-full rounded-xl px-4 py-3 resize-y text-sm" data-i18n-placeholder="clean.input.placeholder" placeholder="Pega aqui tu transcripcion con timestamps..."></textarea>
+      </div>
+
+      <!-- Options row -->
+      <div class="flex flex-wrap gap-4 mb-5">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="opt-join" type="checkbox" class="accent-purple-500 w-4 h-4" />
+          <span class="text-sm text-slate-300" data-i18n="clean.opt.join">Unir lineas en parrafos</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="opt-trim" type="checkbox" checked class="accent-purple-500 w-4 h-4" />
+          <span class="text-sm text-slate-300" data-i18n="clean.opt.trim">Eliminar lineas vacias extra</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="opt-case" type="checkbox" class="accent-purple-500 w-4 h-4" />
+          <span class="text-sm text-slate-300" data-i18n="clean.opt.case">Capitalizar frases</span>
+        </label>
+      </div>
+
+      <!-- Clean button -->
+      <button id="btn-clean" class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl mb-6" data-i18n="clean.btn">
+        Limpiar transcripcion
+      </button>
+
+      <!-- Output -->
+      <div id="output-wrap" class="hidden">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-white font-semibold text-sm" data-i18n="clean.result">Texto limpio</h3>
+          <span class="text-slate-500 text-xs" id="word-count"></span>
+        </div>
+        <textarea id="output-text" rows="10" class="form-input w-full rounded-xl px-4 py-3 resize-y text-sm" readonly></textarea>
+        <div class="flex gap-3 mt-4">
+          <button id="btn-copy" class="btn-secondary text-white font-medium px-5 py-2.5 rounded-xl flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            <span data-i18n="clean.copy">Copiar texto</span>
+          </button>
+          <button id="btn-download" class="btn-primary text-white font-medium px-5 py-2.5 rounded-xl flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <span data-i18n="clean.download">Descargar .txt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="mt-12 prose-custom">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">Para que limpiar transcripciones?</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">Las herramientas de transcripcion automatica como YouTube, Whisper o Otter.ai generan texto lleno de timestamps como "0:00", "[00:00:00]" o que dificultan su reutilizacion como articulo, guion o resumen.</p>
+      <p class="text-slate-400 leading-relaxed">Esta herramienta detecta y elimina todos esos formatos automaticamente, dejando solo el texto hablado. Ideal para creadores de contenido, periodistas y cualquier persona que trabaje con audio transcrito.</p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">&copy; 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<style>
+.format-btn.active {
+  border-color: #7c3aed;
+  background: rgba(124,58,237,0.1);
+  color: #c4b5fd;
+}
+</style>
+
+<script>
+const inputText = document.getElementById('input-text');
+const outputText = document.getElementById('output-text');
+const outputWrap = document.getElementById('output-wrap');
+const btnClean = document.getElementById('btn-clean');
+const btnCopy = document.getElementById('btn-copy');
+const btnDownload = document.getElementById('btn-download');
+const wordCount = document.getElementById('word-count');
+const optJoin = document.getElementById('opt-join');
+const optTrim = document.getElementById('opt-trim');
+const optCase = document.getElementById('opt-case');
+
+let activeFormat = 'youtube';
+
+document.querySelectorAll('.format-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFormat = btn.dataset.format;
+  });
+});
+
+const PATTERNS = {
+  youtube:  [
+    /^\d{1,2}:\d{2}(?::\d{2})?\s*/gm,
+    /\d{1,2}:\d{2}(?::\d{2})?\s+/g
+  ],
+  bracket:  [
+    /\[\d{1,2}:\d{2}(?::\d{2})?\]\s*/g,
+    /\(\d{1,2}:\d{2}(?::\d{2})?\)\s*/g
+  ],
+  whisper:  [
+    /<\d{2}:\d{2}:\d{2}\.\d+>/g,
+    /\[\d{2}:\d{2}:\d{2}\.\d+ --> \d{2}:\d{2}:\d{2}\.\d+\]\s*/g
+  ],
+  auto:     [
+    /<\d{2}:\d{2}:\d{2}\.\d+>/g,
+    /\[\d{2}:\d{2}:\d{2}\.\d+ --> \d{2}:\d{2}:\d{2}\.\d+\]\s*/g,
+    /\[\d{1,2}:\d{2}(?::\d{2})?\]\s*/g,
+    /\(\d{1,2}:\d{2}(?::\d{2})?\)\s*/g,
+    /^\d{1,2}:\d{2}(?::\d{2})?\s+/gm
+  ]
+};
+
+function clean(raw) {
+  let text = raw;
+  const patterns = PATTERNS[activeFormat] || PATTERNS.auto;
+  for (const p of patterns) {
+    text = text.replace(p, '');
+  }
+
+  let lines = text.split('\n').map(l => l.trim());
+
+  if (optTrim.checked) {
+    const result = [];
+    let prevEmpty = false;
+    for (const l of lines) {
+      if (!l) {
+        if (!prevEmpty) result.push('');
+        prevEmpty = true;
+      } else {
+        result.push(l);
+        prevEmpty = false;
+      }
+    }
+    lines = result;
+  }
+
+  if (optCase.checked) {
+    lines = lines.map(l => l ? l.charAt(0).toUpperCase() + l.slice(1) : l);
+  }
+
+  if (optJoin.checked) {
+    const paragraphs = [];
+    let current = [];
+    for (const l of lines) {
+      if (!l) {
+        if (current.length) { paragraphs.push(current.join(' ')); current = []; }
+      } else {
+        current.push(l);
+      }
+    }
+    if (current.length) paragraphs.push(current.join(' '));
+    return paragraphs.join('\n\n');
+  }
+
+  return lines.join('\n').trim();
+}
+
+btnClean.addEventListener('click', () => {
+  const raw = inputText.value;
+  if (!raw.trim()) { alert(window.T ? window.T('clean.empty') : 'Pega una transcripcion primero.'); return; }
+  const result = clean(raw);
+  outputText.value = result;
+  const words = result.split(/\s+/).filter(Boolean).length;
+  wordCount.textContent = words + ' ' + (window.T ? window.T('srt.words') : 'palabras');
+  outputWrap.classList.remove('hidden');
+});
+
+btnCopy.addEventListener('click', () => {
+  navigator.clipboard.writeText(outputText.value).then(() => {
+    const span = btnCopy.querySelector('span');
+    const orig = span.textContent;
+    span.textContent = 'Copiado';
+    setTimeout(() => { span.textContent = orig; }, 2000);
+  });
+});
+
+btnDownload.addEventListener('click', () => {
+  const blob = new Blob([outputText.value], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'transcripcion-limpia.txt';
+  a.click();
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>

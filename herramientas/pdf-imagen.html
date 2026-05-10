@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF a Imagen PNG/JPG Gratis — ByteCode Insight</title>
+  <meta name="description" content="Convierte páginas de PDF a imágenes PNG o JPG de alta resolución. Gratis, sin registro, funciona directo en tu navegador." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="nav.cta">Ver herramientas</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-3xl mx-auto">
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25" /></svg>
+        <span data-i18n="tool.badge">Herramienta gratuita</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        PDF a <span class="gradient-text">Imagen</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto" data-i18n="pdfimg.sub">Convierte páginas de PDF a PNG o JPG de alta resolución. Todo en tu navegador, sin subir archivos a ningún servidor.</p>
+    </div>
+
+    <div class="tool-panel rounded-2xl p-8">
+
+      <!-- Upload -->
+      <div id="drop-zone" class="upload-zone rounded-xl p-10 text-center cursor-pointer mb-6">
+        <input id="pdf-input" type="file" accept=".pdf" class="hidden" />
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-600 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+        <p class="text-slate-300 font-medium mb-1" data-i18n="pdfimg.drop.h">Arrastra tu PDF aquí</p>
+        <p class="text-slate-500 text-sm mb-4" data-i18n="pdfimg.drop.p">o haz clic para seleccionar</p>
+        <button onclick="document.getElementById('pdf-input').click()" class="btn-primary text-white text-sm font-medium px-5 py-2 rounded-lg" data-i18n="pdfimg.drop.btn">Seleccionar PDF</button>
+      </div>
+
+      <!-- Options -->
+      <div class="grid grid-cols-3 gap-4 mb-6" id="options-row" style="display:none!important">
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="pdfimg.format.label">Formato</label>
+          <select id="img-format" class="form-input w-full rounded-xl px-4 py-3">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPG</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="pdfimg.scale.label">Escala (DPI)</label>
+          <select id="img-scale" class="form-input w-full rounded-xl px-4 py-3">
+            <option value="1">Normal (96dpi)</option>
+            <option value="2" selected>Alta (192dpi)</option>
+            <option value="3">Muy alta (288dpi)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="pdfimg.pages.label">Páginas</label>
+          <input id="page-range" type="text" placeholder="ej: 1-3 o todas" class="form-input w-full rounded-xl px-4 py-3" />
+        </div>
+      </div>
+
+      <div id="options-panel" class="hidden">
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="pdfimg.format.label">Formato</label>
+            <select id="img-format2" class="form-input w-full rounded-xl px-4 py-3">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPG</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-2">Escala</label>
+            <select id="img-scale2" class="form-input w-full rounded-xl px-4 py-3">
+              <option value="1">Normal (96dpi)</option>
+              <option value="2" selected>Alta (192dpi)</option>
+              <option value="3">Muy alta (288dpi)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-2">Páginas (<span id="total-pages">0</span> total)</label>
+            <input id="page-range2" type="text" placeholder="ej: 1-3 o todas" class="form-input w-full rounded-xl px-4 py-3" />
+          </div>
+        </div>
+        <button id="btn-convert" class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl" data-i18n="pdfimg.btn">Convertir a imágenes</button>
+      </div>
+
+      <!-- Progress -->
+      <div id="progress-div" class="hidden text-center py-6">
+        <div class="spinner mx-auto mb-3"></div>
+        <p id="progress-text" class="text-slate-400 text-sm">Procesando página <span id="current-page">1</span>...</p>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-div" class="mt-6 hidden">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display font-bold text-white text-xl" data-i18n="pdfimg.results">Páginas convertidas</h2>
+        <button id="btn-download-all" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="pdfimg.dlall">Descargar todas</button>
+      </div>
+      <div id="images-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">¿Para qué convertir PDF a imagen?</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">Convertir páginas de PDF a imágenes es útil cuando necesitas compartir una página específica en redes sociales, incrustar contenido en una presentación, o cuando el destinatario no puede abrir PDFs. PNG mantiene la transparencia y calidad máxima; JPG es mejor para fotos y tamaños más pequeños.</p>
+      <p class="text-slate-400 leading-relaxed">Todo el procesamiento ocurre en tu navegador usando PDF.js — los archivos no se envían a ningún servidor.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">© 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+let pdfDoc = null;
+let generatedImages = [];
+
+const dropZone = document.getElementById('drop-zone');
+const pdfInput = document.getElementById('pdf-input');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', async e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) await loadPdf(e.dataTransfer.files[0]);
+});
+pdfInput.addEventListener('change', async () => { if (pdfInput.files[0]) await loadPdf(pdfInput.files[0]); });
+
+async function loadPdf(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  document.getElementById('total-pages').textContent = pdfDoc.numPages;
+  document.getElementById('page-range2').placeholder = `1-${pdfDoc.numPages} o "todas"`;
+  dropZone.classList.add('hidden');
+  document.getElementById('options-panel').classList.remove('hidden');
+}
+
+document.getElementById('btn-convert').addEventListener('click', async () => {
+  if (!pdfDoc) return;
+  const format = document.getElementById('img-format2').value;
+  const scale  = parseFloat(document.getElementById('img-scale2').value);
+  const rangeInput = document.getElementById('page-range2').value.trim().toLowerCase();
+
+  let pages = [];
+  if (!rangeInput || rangeInput === 'todas') {
+    for (let i = 1; i <= pdfDoc.numPages; i++) pages.push(i);
+  } else if (rangeInput.includes('-')) {
+    const [s, e] = rangeInput.split('-').map(Number);
+    for (let i = s; i <= Math.min(e, pdfDoc.numPages); i++) pages.push(i);
+  } else {
+    pages = rangeInput.split(',').map(Number).filter(n => n > 0 && n <= pdfDoc.numPages);
+  }
+
+  document.getElementById('options-panel').classList.add('hidden');
+  document.getElementById('progress-div').classList.remove('hidden');
+  document.getElementById('results-div').classList.add('hidden');
+  document.getElementById('images-grid').innerHTML = '';
+  generatedImages = [];
+
+  for (const pageNum of pages) {
+    document.getElementById('current-page').textContent = pageNum;
+    const page = await pdfDoc.getPage(pageNum);
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    const ctx = canvas.getContext('2d');
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const dataUrl = canvas.toDataURL(mimeType, 0.92);
+    generatedImages.push({ dataUrl, name: `pagina-${pageNum}.${format}` });
+  }
+
+  document.getElementById('progress-div').classList.add('hidden');
+  document.getElementById('results-div').classList.remove('hidden');
+
+  const grid = document.getElementById('images-grid');
+  generatedImages.forEach(({ dataUrl, name }) => {
+    const div = document.createElement('div');
+    div.className = 'tool-panel rounded-xl overflow-hidden';
+    div.innerHTML = `
+      <img src="${dataUrl}" class="w-full" />
+      <div class="p-3">
+        <p class="text-slate-400 text-xs mb-2 truncate">${name}</p>
+        <a href="${dataUrl}" download="${name}" class="btn-primary text-white text-xs font-medium px-3 py-1.5 rounded-lg w-full block text-center">Descargar</a>
+      </div>`;
+    grid.appendChild(div);
+  });
+});
+
+document.getElementById('btn-download-all').addEventListener('click', () => {
+  generatedImages.forEach(({ dataUrl, name }) => {
+    const a = document.createElement('a');
+    a.href = dataUrl; a.download = name; a.click();
+  });
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>
+
+

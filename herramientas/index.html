@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todas las Herramientas Gratuitas — ByteCode Insight</title>
+  <meta name="description" content="Catálogo completo de herramientas web gratuitas: PDF, imágenes, QR, subtítulos y más. Sin registro, sin límites." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <style>
+    .tool-card { background: linear-gradient(135deg,rgba(19,19,43,.9) 0%,rgba(13,13,26,.95) 100%); border: 1px solid rgba(124,58,237,.15); transition: transform .2s,border-color .2s,box-shadow .2s; }
+    .tool-card:hover { transform: translateY(-4px); border-color: rgba(124,58,237,.45); box-shadow: 0 8px 32px rgba(124,58,237,.2),0 2px 8px rgba(0,0,0,.4); }
+    .icon-bg { background: linear-gradient(135deg,rgba(124,58,237,.2),rgba(6,182,212,.1)); border: 1px solid rgba(124,58,237,.2); }
+    .filter-btn { background: rgba(255,255,255,.04); border: 1px solid rgba(124,58,237,.15); transition: all .2s; }
+    .filter-btn:hover, .filter-btn.active { background: rgba(124,58,237,.15); border-color: rgba(124,58,237,.4); color: #a855f7; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="text-white font-medium" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/" class="btn-secondary text-slate-300 text-sm font-medium px-4 py-2 rounded-lg" data-i18n="tool.back">← Inicio</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-12 text-center">
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        Todas las <span class="gradient-text">herramientas</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-xl mx-auto">Sin instalaciones. Sin cuentas. Sin costos. Todo funciona directo en tu navegador.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-2 justify-center mb-10">
+      <button class="filter-btn active text-slate-300 text-sm px-4 py-2 rounded-full" data-cat="all">Todas</button>
+      <button class="filter-btn text-slate-400 text-sm px-4 py-2 rounded-full" data-cat="pdf">PDF</button>
+      <button class="filter-btn text-slate-400 text-sm px-4 py-2 rounded-full" data-cat="imagen">Imágenes</button>
+      <button class="filter-btn text-slate-400 text-sm px-4 py-2 rounded-full" data-cat="audio">Audio & Video</button>
+      <button class="filter-btn text-slate-400 text-sm px-4 py-2 rounded-full" data-cat="utilidades">Utilidades</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="tools-grid">
+
+      <a href="subtitulos.html" class="tool-card rounded-2xl p-6 block group" data-cat="audio">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2 group-hover:text-purple-400 transition-colors" data-i18n="tool.subtitles.name">Extractor de Subtítulos</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.subtitles.desc">Transcribe audio o video a subtítulos .SRT con IA. Soporta múltiples idiomas.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="qr.html" class="tool-card rounded-2xl p-6 block group" data-cat="utilidades">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2 group-hover:text-cyan-400 transition-colors" data-i18n="tool.qr.name">Generador de QR</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.qr.desc">Crea códigos QR personalizados para URLs, WiFi o contactos. Descarga en PNG.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="comprimir-imagen.html" class="tool-card rounded-2xl p-6 block group" data-cat="imagen">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2 group-hover:text-purple-400 transition-colors" data-i18n="tool.compress.name">Compresor de Imágenes</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.compress.desc">Reduce el peso de tus imágenes hasta 90% sin perder calidad visible. JPG, PNG, WebP.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="generar-pdf.html" class="tool-card rounded-2xl p-6 block group" data-cat="pdf">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2 group-hover:text-cyan-400 transition-colors" data-i18n="tool.pdf.name">Generador de PDF</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.pdf.desc">Convierte texto o HTML a PDF con un clic. Ideal para reportes, facturas y documentos.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="pdf-imagen.html" class="tool-card rounded-2xl p-6 block group" data-cat="pdf">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v7.5a2.25 2.25 0 002.25 2.25h7.5a2.25 2.25 0 002.25-2.25v-7.5a2.25 2.25 0 00-2.25-2.25h-.75m0-3l-3-3m0 0l-3 3m3-3v11.25m6-2.25h.75a2.25 2.25 0 012.25 2.25v7.5a2.25 2.25 0 01-2.25 2.25h-7.5a2.25 2.25 0 01-2.25-2.25v-.75" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2 group-hover:text-purple-400 transition-colors" data-i18n="tool.pdfimg.name">PDF a Imagen</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.pdfimg.desc">Convierte páginas de PDF a imágenes PNG o JPG de alta resolución directamente en el navegador.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="contrasena.html" class="tool-card rounded-2xl p-6 block group" data-cat="utilidades">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2 group-hover:text-cyan-400 transition-colors" data-i18n="tool.pass.name">Generador de Contraseñas</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.pass.desc">Genera contraseñas seguras y únicas con longitud y caracteres personalizables.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="/herramientas/redimensionar-imagen.html" class="tool-card rounded-2xl p-6 block" data-cat="imagen">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2" data-i18n="tool.resize.name">Redimensionar Imagen</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.resize.desc">Cambia el tamaño de tus imágenes a dimensiones exactas manteniendo la proporción original.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="/herramientas/heic-a-jpg.html" class="tool-card rounded-2xl p-6 block" data-cat="imagen">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M3.75 3h16.5A.75.75 0 0121 3.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V3.75A.75.75 0 013.75 3z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2" data-i18n="tool.heic.name">HEIC a JPG</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.heic.desc">Convierte fotos de iPhone en formato HEIC a JPG o PNG. Sin subir nada a ningún servidor.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="/herramientas/srt-a-texto.html" class="tool-card rounded-2xl p-6 block" data-cat="audio">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2" data-i18n="tool.srt.name">SRT a Texto</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.srt.desc">Extrae el texto de archivos de subtítulos SRT. Elimina timestamps y numeración.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <a href="/herramientas/limpiar-transcripcion.html" class="tool-card rounded-2xl p-6 block" data-cat="audio">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2" data-i18n="tool.clean.name">Limpiar Transcripción</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.clean.desc">Elimina timestamps de transcripciones de YouTube, Whisper y otras herramientas.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-purple-400"><span class="w-1.5 h-1.5 rounded-full bg-green-400"></span><span data-i18n="tools.available">Disponible</span></div>
+      </a>
+
+      <div class="tool-card rounded-2xl p-6 opacity-60" data-cat="audio">
+        <div class="icon-bg w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+        </div>
+        <h2 class="font-display font-semibold text-white text-lg mb-2" data-i18n="tool.tts.name">Texto a Voz</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="tool.tts.desc">Convierte texto escrito a audio MP3. Ideal para crear narración de videos o podcasts.</p>
+        <div class="flex items-center gap-2 mt-4 text-xs text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span><span data-i18n="tools.soon">Próximamente</span></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">© 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#tools-grid > *').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  });
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>
+
+

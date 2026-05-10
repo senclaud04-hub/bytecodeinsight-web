@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo extraer subtítulos de un audio automáticamente con IA — ByteCode Insight</title>
+  <meta name="description" content="Aprende a transcribir audio a subtítulos .SRT usando Whisper AI. Gratis, sin registro. Guía paso a paso con screenshots." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <style>
+    .prose h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: #f1f5f9; margin: 2rem 0 1rem; letter-spacing: -0.02em; }
+    .prose h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; color: #e2e8f0; margin: 1.5rem 0 .75rem; }
+    .prose p { color: #94a3b8; line-height: 1.8; margin-bottom: 1.25rem; }
+    .prose ul { color: #94a3b8; margin: 1rem 0 1.25rem 1.25rem; }
+    .prose ul li { margin-bottom: .5rem; list-style-type: disc; }
+    .prose strong { color: #e2e8f0; }
+    .prose a { color: #a855f7; text-decoration: underline; }
+    .prose a:hover { color: #c084fc; }
+    .step-box { background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.18); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+    .tip-box { background: rgba(6,182,212,.06); border: 1px solid rgba(6,182,212,.18); border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0; }
+    .category-tag { background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.2); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Cómo extraer subtítulos de un audio automáticamente con IA",
+    "description": "Guía para transcribir audio a subtítulos .SRT usando Whisper AI",
+    "step": [
+      {"@type":"HowToStep","name":"Acceder a la herramienta","text":"Abre el Extractor de Subtítulos en ByteCode Insight"},
+      {"@type":"HowToStep","name":"Subir el audio","text":"Arrastra tu archivo de audio o video"},
+      {"@type":"HowToStep","name":"Configurar opciones","text":"Selecciona el modelo Whisper y el idioma"},
+      {"@type":"HowToStep","name":"Transcribir","text":"Haz clic en Transcribir audio y espera el resultado"},
+      {"@type":"HowToStep","name":"Descargar el SRT","text":"Descarga el archivo .SRT generado"}
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="text-white font-medium">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <a href="/herramientas/subtitulos.html" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg">Ir a la herramienta</a>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header del artículo -->
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-5">
+        <a href="/blog/" class="category-tag text-xs text-purple-400 font-medium px-3 py-1 rounded-full">Tutoriales</a>
+        <span class="text-xs text-slate-500">Mayo 2026 · 5 min de lectura</span>
+      </div>
+      <h1 class="font-display text-4xl font-bold text-white mb-5 tracking-tight leading-tight">
+        Cómo extraer subtítulos de un audio automáticamente con IA
+      </h1>
+      <p class="text-slate-400 text-xl leading-relaxed">
+        Aprende a transcribir cualquier audio o video a texto y generar archivos .SRT listos para importar en tu editor de video, usando Whisper AI. Gratis y en minutos.
+      </p>
+    </div>
+
+    <!-- CTA a la herramienta -->
+    <div class="bg-gradient-to-r from-purple-900/30 to-cyan-900/20 border border-purple-500/20 rounded-2xl p-6 mb-10 flex flex-col sm:flex-row items-center gap-4">
+      <div class="flex-1">
+        <p class="font-display font-semibold text-white text-lg">Extractor de Subtítulos</p>
+        <p class="text-slate-400 text-sm mt-1">Prueba la herramienta gratis. Sin registro.</p>
+      </div>
+      <a href="/herramientas/subtitulos.html" class="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm whitespace-nowrap">
+        Usar ahora →
+      </a>
+    </div>
+
+    <!-- Artículo -->
+    <article class="prose">
+
+      <h2>¿Qué son los subtítulos .SRT?</h2>
+      <p>Un archivo <strong>.SRT (SubRip Subtitle)</strong> es el formato estándar para subtítulos de video. Contiene el texto hablado junto con los timestamps (marcas de tiempo) de cuándo aparece y desaparece cada subtítulo en la pantalla. Es compatible con casi todos los editores de video: Premiere Pro, DaVinci Resolve, CapCut, Final Cut Pro, y plataformas como YouTube.</p>
+      <p>Así luce un archivo .SRT por dentro:</p>
+      <div class="step-box font-mono text-sm text-slate-300">
+        <div class="text-slate-500 text-xs mb-2">subtitles.srt</div>
+        1<br/>
+        00:00:01,240 → 00:00:03,120<br/>
+        Hola, bienvenidos al tutorial<br/><br/>
+        2<br/>
+        00:00:03,450 → 00:00:05,800<br/>
+        de extracción de subtítulos
+      </div>
+
+      <h2>¿Qué es Whisper y por qué es el mejor?</h2>
+      <p><strong>Whisper</strong> es el modelo de reconocimiento de voz de OpenAI, publicado como código abierto en 2022. Es considerado uno de los mejores modelos de transcripción disponibles porque:</p>
+      <ul>
+        <li>Soporta más de <strong>90 idiomas</strong> automáticamente</li>
+        <li>Es altamente resistente al ruido de fondo</li>
+        <li>Ofrece timestamps a nivel de palabra (no solo de oración)</li>
+        <li>Funciona bien con distintos acentos y velocidades de habla</li>
+        <li>Es completamente gratuito y de código abierto</li>
+      </ul>
+
+      <h2>Paso a paso: extraer subtítulos con ByteCode Insight</h2>
+
+      <h3>Paso 1: Abre la herramienta</h3>
+      <p>Ve a <a href="/herramientas/subtitulos.html">herramientas/subtitulos.html</a>. No necesitas crear cuenta ni instalar nada en tu computador.</p>
+
+      <h3>Paso 2: Sube tu archivo de audio</h3>
+      <p>Arrastra tu archivo directamente a la zona de carga, o haz clic para seleccionarlo. La herramienta acepta los formatos más comunes:</p>
+      <ul>
+        <li><strong>MP3</strong> — el más común para música y podcasts</li>
+        <li><strong>M4A</strong> — grabaciones de iPhone y Mac</li>
+        <li><strong>WAV</strong> — audio sin comprimir, máxima calidad</li>
+        <li><strong>MP4</strong> — también extrae el audio de videos</li>
+        <li><strong>OGG, FLAC, AAC</strong> — otros formatos soportados</li>
+      </ul>
+
+      <div class="tip-box">
+        <p class="text-cyan-300 font-medium text-sm mb-1">💡 Tip de rendimiento</p>
+        <p class="text-slate-400 text-sm mb-0">Para audios muy largos (más de 30 minutos), el modelo <strong>Base</strong> ofrece un buen equilibrio entre velocidad y precisión. Para conferencias o contenido técnico donde la precisión es crítica, usa <strong>Small</strong> o <strong>Medium</strong>.</p>
+      </div>
+
+      <h3>Paso 3: Elige el modelo Whisper</h3>
+      <p>La herramienta ofrece 5 modelos con diferentes velocidades y precisiones:</p>
+      <ul>
+        <li><strong>Tiny</strong> — el más rápido, ideal para pruebas rápidas o audios con habla clara</li>
+        <li><strong>Base</strong> — buen equilibrio velocidad/precisión. Recomendado para la mayoría de casos</li>
+        <li><strong>Small</strong> — más preciso, tarda el doble. Ideal para podcasts o entrevistas</li>
+        <li><strong>Medium</strong> — alta precisión para contenido con vocabulario técnico o acentos marcados</li>
+        <li><strong>Large</strong> — máxima precisión disponible, puede tardar varios minutos</li>
+      </ul>
+
+      <h3>Paso 4: Selecciona el idioma (opcional)</h3>
+      <p>Si dejas "Auto-detectar", Whisper identifica el idioma del audio automáticamente. Si conoces el idioma de antemano, especificarlo puede aumentar ligeramente la precisión.</p>
+
+      <h3>Paso 5: Descarga el archivo .SRT</h3>
+      <p>Una vez completada la transcripción, verás el resumen con el número de palabras y subtítulos generados. Haz clic en <strong>"Descargar subtitles.srt"</strong> para obtener tu archivo.</p>
+
+      <h2>¿Cómo importar el .SRT en tu editor de video?</h2>
+
+      <h3>En DaVinci Resolve</h3>
+      <p>Ve a <strong>Subtitles → Import Subtitle</strong> y selecciona el archivo .SRT. Resolve lo colocará automáticamente en la timeline con los timestamps correctos.</p>
+
+      <h3>En Adobe Premiere Pro</h3>
+      <p>Ve al panel de <strong>Captions</strong>, haz clic en los tres puntos y selecciona <strong>Import Caption File</strong>. Selecciona tu .SRT y Premiere lo convierte a captions editables.</p>
+
+      <h3>En YouTube</h3>
+      <p>En el panel de <strong>YouTube Studio</strong>, abre tu video, ve a <strong>Subtítulos → Agregar subtítulos → Subir archivo → Con temporización</strong> y selecciona el .SRT.</p>
+
+      <h3>En CapCut</h3>
+      <p>En el editor, toca <strong>Texto → Auto subtítulos</strong> o importa directamente desde el panel de Subtítulos.</p>
+
+      <h2>Preguntas frecuentes</h2>
+
+      <h3>¿Mis archivos de audio se guardan en el servidor?</h3>
+      <p>Los archivos se eliminan automáticamente del servidor una vez completada la transcripción. El archivo .SRT generado también se elimina después de que lo descargas.</p>
+
+      <h3>¿Cuánto tarda la transcripción?</h3>
+      <p>Depende del modelo y la longitud del audio. Con el modelo Base, un audio de 10 minutos tarda aproximadamente 1-3 minutos. El modelo Large puede tardar el triple.</p>
+
+      <h3>¿Qué tamaño máximo soporta?</h3>
+      <p>La herramienta acepta archivos de hasta <strong>500 MB</strong>. Para archivos más grandes, considera comprimir el audio primero o dividirlo en partes.</p>
+
+    </article>
+
+    <!-- CTA final -->
+    <div class="mt-12 bg-gradient-to-r from-purple-900/30 to-cyan-900/20 border border-purple-500/20 rounded-2xl p-6 text-center">
+      <h2 class="font-display font-bold text-white text-2xl mb-2">¿Listo para probar?</h2>
+      <p class="text-slate-400 mb-5">Extrae subtítulos de tu audio ahora mismo. Gratis, sin registro.</p>
+      <a href="/herramientas/subtitulos.html" class="btn-primary text-white font-semibold px-8 py-3.5 rounded-xl inline-block">
+        Ir al Extractor de Subtítulos →
+      </a>
+    </div>
+
+    <!-- Artículos relacionados -->
+    <div class="mt-12">
+      <h2 class="font-display font-bold text-white text-xl mb-5">Artículos relacionados</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <a href="comprimir-imagenes-sin-perder-calidad.html" class="block p-5 rounded-xl border border-slate-700/50 hover:border-purple-500/30 transition-colors">
+          <p class="font-display font-semibold text-white mb-1">Comprimir imágenes sin perder calidad</p>
+          <p class="text-slate-500 text-sm">4 min lectura</p>
+        </a>
+        <a href="crear-codigo-qr-personalizado.html" class="block p-5 rounded-xl border border-slate-700/50 hover:border-purple-500/30 transition-colors">
+          <p class="font-display font-semibold text-white mb-1">Crear código QR gratis en 30 segundos</p>
+          <p class="text-slate-500 text-sm">3 min lectura</p>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">© 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>
+
+

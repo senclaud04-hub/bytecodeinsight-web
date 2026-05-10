@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Código QR Gratis — ByteCode Insight</title>
+  <meta name="description" content="Crea códigos QR personalizados para URLs, textos, WiFi o contactos. Gratis, sin registro. Descarga en PNG." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="nav.cta">Ver herramientas</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5z" /></svg>
+        <span data-i18n="tool.badge">Herramienta gratuita</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        Generador de <span class="gradient-text">Código QR</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto" data-i18n="qr.sub">Crea códigos QR para URLs, textos o lo que necesites. Descarga en PNG de alta calidad.</p>
+    </div>
+
+    <!-- Tool panel -->
+    <div class="tool-panel rounded-2xl p-8">
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Left: inputs -->
+        <div class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.type.label">Tipo de contenido</label>
+            <select id="qr-type" class="form-input w-full rounded-xl px-4 py-3">
+              <option value="url">URL / Enlace</option>
+              <option value="text">Texto libre</option>
+              <option value="email">Email</option>
+              <option value="wifi">WiFi</option>
+            </select>
+          </div>
+
+          <div id="field-url">
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.url.label">URL</label>
+            <input id="input-url" type="url" placeholder="https://ejemplo.com" class="form-input w-full rounded-xl px-4 py-3" />
+          </div>
+
+          <div id="field-text" class="hidden">
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.text.label">Texto</label>
+            <textarea id="input-text" placeholder="Escribe tu texto aquí..." rows="4" class="form-input w-full rounded-xl px-4 py-3 resize-none"></textarea>
+          </div>
+
+          <div id="field-email" class="hidden">
+            <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.email.label">Email</label>
+            <input id="input-email" type="email" placeholder="correo@ejemplo.com" class="form-input w-full rounded-xl px-4 py-3" />
+          </div>
+
+          <div id="field-wifi" class="hidden space-y-3">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.ssid.label">Nombre de red (SSID)</label>
+              <input id="wifi-ssid" type="text" placeholder="Mi red WiFi" class="form-input w-full rounded-xl px-4 py-3" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.pass.label">Contraseña</label>
+              <input id="wifi-pass" type="password" placeholder="••••••••" class="form-input w-full rounded-xl px-4 py-3" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.security.label">Seguridad</label>
+              <select id="wifi-enc" class="form-input w-full rounded-xl px-4 py-3">
+                <option value="WPA">WPA/WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">Sin contraseña</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.size.label">Tamaño (px)</label>
+              <input id="qr-size" type="number" value="300" min="100" max="1000" step="50" class="form-input w-full rounded-xl px-4 py-3" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="qr.color.label">Color</label>
+              <input id="qr-color" type="color" value="#7c3aed" class="form-input w-full rounded-xl px-3 py-2 h-12 cursor-pointer" />
+            </div>
+          </div>
+
+          <button id="btn-generate" class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl" data-i18n="qr.btn.generate">
+            Generar QR
+          </button>
+        </div>
+
+        <!-- Right: preview -->
+        <div class="flex flex-col items-center justify-center">
+          <div id="qr-placeholder" class="w-52 h-52 rounded-2xl border-2 border-dashed border-slate-700 flex items-center justify-center text-slate-600 text-sm text-center p-4" data-i18n="qr.preview">
+            Tu código QR aparecerá aquí
+          </div>
+          <canvas id="qr-canvas" class="rounded-xl hidden max-w-full"></canvas>
+          <button id="btn-download" class="btn-secondary text-white font-medium px-6 py-2.5 rounded-xl mt-4 hidden flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <span data-i18n="qr.btn.download">Descargar PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info SEO -->
+    <div class="mt-12 prose-custom">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">¿Para qué sirve un código QR?</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">Un código QR (Quick Response) es un tipo de código de barras bidimensional que puede almacenar diferentes tipos de información: URLs, textos, datos de contacto, credenciales de WiFi, y más. Cualquier persona puede escanearlo con la cámara de su teléfono.</p>
+      <p class="text-slate-400 leading-relaxed">Esta herramienta genera el QR completamente en tu navegador, sin enviar tus datos a ningún servidor. Ideal para negocios, restaurantes, eventos o uso personal.</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">© 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+const typeEl = document.getElementById('qr-type');
+const fields = { url: 'field-url', text: 'field-text', email: 'field-email', wifi: 'field-wifi' };
+
+typeEl.addEventListener('change', () => {
+  Object.values(fields).forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById(fields[typeEl.value]).classList.remove('hidden');
+});
+
+function getContent() {
+  const t = typeEl.value;
+  if (t === 'url') return document.getElementById('input-url').value.trim();
+  if (t === 'text') return document.getElementById('input-text').value.trim();
+  if (t === 'email') return 'mailto:' + document.getElementById('input-email').value.trim();
+  if (t === 'wifi') {
+    const s = document.getElementById('wifi-ssid').value.trim();
+    const p = document.getElementById('wifi-pass').value;
+    const e = document.getElementById('wifi-enc').value;
+    return `WIFI:T:${e};S:${s};P:${p};;`;
+  }
+  return '';
+}
+
+document.getElementById('btn-generate').addEventListener('click', async () => {
+  const content = getContent();
+  if (!content) { alert('Por favor ingresa el contenido para el QR.'); return; }
+  const size = parseInt(document.getElementById('qr-size').value) || 300;
+  const color = document.getElementById('qr-color').value;
+  const canvas = document.getElementById('qr-canvas');
+  const placeholder = document.getElementById('qr-placeholder');
+
+  try {
+    await QRCode.toCanvas(canvas, content, {
+      width: size,
+      margin: 2,
+      color: { dark: color, light: '#07070f' }
+    });
+    placeholder.classList.add('hidden');
+    canvas.classList.remove('hidden');
+    document.getElementById('btn-download').classList.remove('hidden');
+  } catch(e) {
+    alert('Error generando QR: ' + e.message);
+  }
+});
+
+document.getElementById('btn-download').addEventListener('click', () => {
+  const canvas = document.getElementById('qr-canvas');
+  const link = document.createElement('a');
+  link.download = 'qr-bytecodeinsight.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>
+
+

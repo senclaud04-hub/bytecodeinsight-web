@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de PDF Gratis — ByteCode Insight</title>
+  <meta name="description" content="Convierte texto a PDF con un clic. Personaliza fuente, márgenes y tamaño de página. Gratis, sin registro, sin instalaciones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="nav.cta">Ver herramientas</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25" /></svg>
+        <span data-i18n="tool.badge">Herramienta gratuita</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        Generador de <span class="gradient-text">PDF</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto" data-i18n="genpdf.sub">Escribe o pega tu contenido y descárgalo como PDF profesional en segundos.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Options sidebar -->
+      <div class="tool-panel rounded-2xl p-6 space-y-5 h-fit">
+        <h2 class="font-display font-semibold text-white" data-i18n="genpdf.config">Configuración</h2>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="genpdf.title.label">Título del documento</label>
+          <input id="pdf-title" type="text" placeholder="Mi documento" class="form-input w-full rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="genpdf.pagesize.label">Tamaño de página</label>
+          <select id="pdf-format" class="form-input w-full rounded-xl px-4 py-2.5 text-sm">
+            <option value="a4">A4 (210×297 mm)</option>
+            <option value="letter">Carta (216×279 mm)</option>
+            <option value="legal">Legal (216×356 mm)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="genpdf.orient.label">Orientación</label>
+          <div class="flex gap-2">
+            <button id="orient-portrait" class="flex-1 btn-primary text-white text-sm py-2 rounded-lg" data-i18n="genpdf.portrait">Vertical</button>
+            <button id="orient-landscape" class="flex-1 btn-secondary text-slate-300 text-sm py-2 rounded-lg" data-i18n="genpdf.landscape">Horizontal</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="genpdf.fontsize.label">Tamaño de fuente</label>
+          <select id="pdf-fontsize" class="form-input w-full rounded-xl px-4 py-2.5 text-sm">
+            <option value="10">Pequeño (10pt)</option>
+            <option value="12" selected>Normal (12pt)</option>
+            <option value="14">Grande (14pt)</option>
+            <option value="16">Muy grande (16pt)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="genpdf.margin.label">Márgenes (mm)</label>
+          <input id="pdf-margin" type="number" value="20" min="5" max="50" class="form-input w-full rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+
+        <button id="btn-generate-pdf" class="btn-primary w-full text-white font-semibold py-3 rounded-xl" data-i18n="genpdf.btn">
+          Generar PDF
+        </button>
+      </div>
+
+      <!-- Text editor -->
+      <div class="md:col-span-2 tool-panel rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <label class="text-sm font-medium text-slate-300" data-i18n="genpdf.content.label">Contenido del documento</label>
+          <span id="char-count" class="text-xs text-slate-500">0 <span data-i18n="genpdf.chars">caracteres</span></span>
+        </div>
+        <textarea
+          id="pdf-content"
+          placeholder="Escribe o pega aquí el contenido de tu PDF...
+
+Puedes incluir párrafos, listas y cualquier texto que necesites.
+
+Los saltos de línea se respetan en el documento final."
+          class="form-input flex-1 rounded-xl px-4 py-3 resize-none text-sm leading-relaxed"
+          style="min-height: 420px;"
+        ></textarea>
+        <p class="text-xs text-slate-600 mt-2" data-i18n="genpdf.content.note">El texto se procesa completamente en tu navegador. Nada se envía a servidores.</p>
+      </div>
+    </div>
+
+    <!-- Info SEO -->
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">¿Cuándo usar un generador de PDF?</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">Los archivos PDF son el estándar universal para compartir documentos que mantienen su formato en cualquier dispositivo. Son ideales para reportes, facturas, contratos, cartas formales, y cualquier documento que necesites compartir o imprimir.</p>
+      <p class="text-slate-400 leading-relaxed">Con esta herramienta no necesitas Word, LibreOffice ni ningún programa instalado. Solo escribe y descarga.</p>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">© 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+const { jsPDF } = window.jspdf;
+let orientation = 'p';
+
+document.getElementById('orient-portrait').addEventListener('click', function() {
+  orientation = 'p';
+  this.className = 'flex-1 btn-primary text-white text-sm py-2 rounded-lg';
+  document.getElementById('orient-landscape').className = 'flex-1 btn-secondary text-slate-300 text-sm py-2 rounded-lg';
+});
+document.getElementById('orient-landscape').addEventListener('click', function() {
+  orientation = 'l';
+  this.className = 'flex-1 btn-primary text-white text-sm py-2 rounded-lg';
+  document.getElementById('orient-portrait').className = 'flex-1 btn-secondary text-slate-300 text-sm py-2 rounded-lg';
+});
+
+const content = document.getElementById('pdf-content');
+content.addEventListener('input', () => {
+  const cc = document.getElementById('char-count');
+  const span = cc.querySelector('[data-i18n="genpdf.chars"]');
+  if (span) {
+    cc.firstChild.textContent = content.value.length + ' ';
+  } else {
+    cc.textContent = content.value.length + ' caracteres';
+  }
+});
+
+document.getElementById('btn-generate-pdf').addEventListener('click', () => {
+  const text = content.value.trim();
+  if (!text) { alert('Por favor escribe algún contenido.'); return; }
+
+  const format = document.getElementById('pdf-format').value;
+  const fontSize = parseInt(document.getElementById('pdf-fontsize').value);
+  const margin = parseInt(document.getElementById('pdf-margin').value);
+  const title = document.getElementById('pdf-title').value.trim() || 'documento';
+
+  const doc = new jsPDF({ orientation, unit: 'mm', format });
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const usableWidth = pageWidth - margin * 2;
+
+  doc.setFontSize(fontSize);
+  doc.setTextColor(30, 30, 30);
+
+  const lines = doc.splitTextToSize(text, usableWidth);
+  const lineHeight = fontSize * 0.352778 * 1.5;
+  let y = margin;
+
+  for (const line of lines) {
+    if (y + lineHeight > pageHeight - margin) {
+      doc.addPage();
+      y = margin;
+    }
+    doc.text(line, margin, y);
+    y += lineHeight;
+  }
+
+  doc.save(title.replace(/[^a-z0-9_\-\s]/gi, '') + '.pdf');
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>
+
+

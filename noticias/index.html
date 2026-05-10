@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noticias de Tecnologia — ByteCode Insight</title>
+  <meta name="description" content="Las ultimas noticias sobre inteligencia artificial, ciberseguridad, startups tecnologicas y tendencias del sector tech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <style>
+    .cat-pill { background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.2); color: #c4b5fd; transition: all .15s; cursor: pointer; }
+    .cat-pill:hover, .cat-pill.active { background: rgba(124,58,237,.25); border-color: rgba(124,58,237,.5); color: #e9d5ff; }
+    .news-card { background: rgba(15,15,25,.6); border: 1px solid rgba(255,255,255,.07); transition: border-color .2s, transform .2s; }
+    .news-card:hover { border-color: rgba(124,58,237,.35); transform: translateY(-2px); }
+    .cat-badge { font-size: .65rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 9999px; }
+    .badge-IA { background: rgba(168,85,247,.15); color: #c084fc; }
+    .badge-Tendencias { background: rgba(6,182,212,.12); color: #22d3ee; }
+    .badge-Tech { background: rgba(234,179,8,.1); color: #facc15; }
+    .badge-Cyber { background: rgba(239,68,68,.1); color: #f87171; }
+    .badge-Tec { background: rgba(52,211,153,.1); color: #6ee7b7; }
+    .badge-default { background: rgba(148,163,184,.1); color: #94a3b8; }
+    .no-page { opacity: .55; }
+    .no-page:hover { opacity: .75; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+      <a href="/noticias/" class="text-white font-medium">Noticias</a>
+    </div>
+    <a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg">Ver herramientas</a>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" /></svg>
+        <span>Tecnologia y tendencias</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        Noticias <span class="gradient-text">Tech</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto">IA, ciberseguridad, startups y lo que mueve el sector tecnologico.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap gap-2 mb-8 justify-center" id="filters">
+      <button class="cat-pill active px-4 py-1.5 rounded-full text-sm font-medium" data-cat="all">Todas</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="IA">Inteligencia Artificial</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="Tendencias">Tendencias</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="Tech Empresarial">Tech Empresarial</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="Ciberseguridad">Ciberseguridad</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="Tec. Emergentes">Tec. Emergentes</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="Noticias">Noticias</button>
+      <button class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium" data-cat="Software">Software</button>
+    </div>
+
+    <!-- Grid -->
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Count -->
+    <p class="text-center text-slate-600 text-sm mt-8" id="count"></p>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+      <a href="/noticias/" class="hover:text-slate-300 transition-colors">Noticias</a>
+    </nav>
+    <p class="text-slate-600 text-sm">&copy; 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+const ARTICLES = [
+  {s:"is-xai-the-new-standard-in-neocloud-architecture",t:"Is xAI the New Standard in Neocloud Architecture?",d:"2026-05-07",c:"IA",p:true},
+  {s:"bumbles-paying-users-decline-what-the-planned-overhaul-means",t:"Bumble's Paying Users Decline: What the Planned Overhaul Means",d:"2026-05-06",c:"General",p:false},
+  {s:"cerebras-ipo-how-openais-partner-is-pioneering-the-future-of-ai-chip-technology",t:"Cerebras IPO: How OpenAI's Partner is Pioneering the Future of AI Chip Technology",d:"2026-05-05",c:"Tech Empresarial",p:true},
+  {s:"ai-outperforms-human-doctors-in-emergency-room-diagnoses-a-harvard-study",t:"AI Outperforms Human Doctors in Emergency Room Diagnoses: A Harvard Study",d:"2026-05-04",c:"Tec. Emergentes",p:true},
+  {s:"apple-faces-surprise-surge-in-ai-driven-demand-for-macs",t:"Apple Faces Surprise Surge in AI-Driven Demand for Macs",d:"2026-05-01",c:"Tendencias",p:true},
+  {s:"on-the-stand-elon-musk-and-the-digital-impact-of-tweets",t:"On the Stand: Elon Musk and the Digital Impact of Tweets",d:"2026-04-30",c:"General",p:false},
+  {s:"amazon-introduces-ai-powered-audio-qa-feature-for-enhanced-shopping-experience",t:"Amazon Introduces AI-Powered Audio Q&amp;A Feature for Enhanced Shopping Experience",d:"2026-04-29",c:"Tendencias",p:false},
+  {s:"openai-ends-legal-dispute-with-microsoft-over-50-billion-amazon-deal",t:"OpenAI Ends Legal Dispute with Microsoft Over $50 Billion Amazon Deal",d:"2026-04-28",c:"Noticias",p:false},
+  {s:"what-tim-cook-built-a-legacy-of-innovation-and-strategic-leadership-at-apple",t:"What Tim Cook Built: A Legacy of Innovation and Strategic Leadership at Apple",d:"2026-04-27",c:"Tech Empresarial",p:false},
+  {s:"countries-moving-to-ban-social-media-for-children-what-you-need-to-know",t:"Countries Moving to Ban Social Media for Children: What You Need to Know",d:"2026-04-24",c:"Tendencias",p:false},
+  {s:"dont-stop-hiring-humans-stop-hiring-the-wrong-humans-says-artisans-founder",t:"Don't Stop Hiring Humans &mdash; Stop Hiring the Wrong Humans, Says Artisan's Founder",d:"2026-04-23",c:"Tech Empresarial",p:false},
+  {s:"shade-lands-14m-transforming-video-library-searches-with-plain-english",t:"Shade Lands $14M: Transforming Video Library Searches with Plain English",d:"2026-04-23",c:"Tec. Emergentes",p:false},
+  {s:"teslas-25-billion-spending-plan-where-the-moneys-going",t:"Tesla's $25 Billion Spending Plan: Where the Money's Going",d:"2026-04-23",c:"Tech Empresarial",p:false},
+  {s:"google-updates-workspace-to-make-ai-your-new-office-intern",t:"Google Updates Workspace to Make AI Your New Office Intern",d:"2026-04-23",c:"IA",p:false},
+  {s:"tim-cook-steps-down-as-apples-ceo-a-look-at-his-impressive-15-year-legacy",t:"Tim Cook Steps Down as Apple's CEO: A Look at His Impressive 15-Year Legacy",d:"2026-04-22",c:"Tendencias",p:false},
+  {s:"google-rolls-out-gemini-in-chrome-to-7-new-countries-what-you-need-to-know",t:"Google Rolls Out Gemini in Chrome to 7 New Countries: What You Need to Know",d:"2026-04-21",c:"Tendencias",p:false},
+  {s:"palantir-challenges-inclusivity-in-tech-a-call-for-cultural-overhaul",t:"Palantir Challenges Inclusivity in Tech: A Call for Cultural Overhaul?",d:"2026-04-20",c:"Tech Empresarial",p:false},
+  {s:"upscale-ai-in-talks-to-raise-at-2-billion-valuation-what-you-need-to-know",t:"Upscale AI in Talks to Raise at $2 Billion Valuation: What You Need to Know",d:"2026-04-17",c:"IA",p:false},
+  {s:"caterpillar-acquires-monarch-tractor-what-it-means-for-agricultural-technology",t:"Caterpillar Acquires Monarch Tractor: What It Means for Agricultural Technology",d:"2026-04-16",c:"General",p:false},
+  {s:"anthropic-briefs-trump-administration-on-mythos-a-milestone-for-ai-policy",t:"Anthropic Briefs Trump Administration on Mythos: A Milestone for AI Policy",d:"2026-04-15",c:"IA",p:false},
+  {s:"microsoft-retires-outlook-lite-what-users-need-to-know",t:"Microsoft Retires Outlook Lite: What Users Need to Know",d:"2026-04-14",c:"Tech Empresarial",p:false},
+  {s:"volkswagen-ditches-all-electric-id-4-in-the-us-what-this-means-for-the-future-of-evs",t:"Volkswagen Ditches All-Electric ID.4 In the US: What This Means for the Future of EVs",d:"2026-04-10",c:"Tendencias",p:false},
+  {s:"iranian-hackers-target-american-critical-infrastructure-heres-what-you-need-to-know",t:"Iranian Hackers Target American Critical Infrastructure: Here's What You Need to Know",d:"2026-04-08",c:"Ciberseguridad",p:false},
+  {s:"google-quietly-launches-offline-ai-dictation-app-what-you-need-to-know",t:"Google Quietly Launches Offline AI Dictation App: What You Need to Know",d:"2026-04-07",c:"Tec. Emergentes",p:false},
+  {s:"openai-acquires-tbpn-what-this-means-for-technology-and-media",t:"OpenAI Acquires TBPN: What This Means for Technology and Media",d:"2026-04-03",c:"Tendencias",p:false},
+  {s:"system-failure-in-baidu-robotaxis-what-happened-and-whats-next-for-autonomous-vehicles-in-china",t:"System Failure in Baidu Robotaxis: What Happened and What's Next?",d:"2026-04-02",c:"Tendencias",p:false},
+  {s:"litellm-cuts-ties-with-delve-what-it-means-for-the-ai-ecosystem",t:"LiteLLM Cuts Ties with Delve: What It Means for the AI Ecosystem",d:"2026-03-31",c:"IA",p:false},
+  {s:"the-least-surprising-chapter-of-the-manus-story",t:"The Least Surprising Chapter of the Manus Story",d:"2026-03-26",c:"Tec. Emergentes",p:false},
+  {s:"deccan-ai-raises-25m-how-its-competing-with-mercor-and-transforming-ai",t:"Deccan AI Raises $25M: How It's Competing with Mercor and Transforming AI",d:"2026-03-26",c:"Tech Empresarial",p:false},
+  {s:"new-mexico-vs-meta-a-landmark-case-on-child-safety",t:"New Mexico vs. Meta: A Landmark Case on Child Safety",d:"2026-03-25",c:"Tendencias",p:false},
+  {s:"uber-everywhere-all-at-once-how-uber-is-conquering-the-future-of-mobility",t:"Uber Everywhere, All at Once: How Uber is Conquering the Future of Mobility",d:"2026-03-23",c:"Tendencias",p:false},
+  {s:"sam-altmans-thank-you-note-to-coders-sparks-memes-and-conversation",t:"Sam Altman's Thank-You Note to Coders Sparks Memes and Conversation",d:"2026-03-19",c:"Tendencias",p:false},
+  {s:"kagi-brings-its-human-only-internet-vision-to-mobile-devices",t:"Kagi Brings Its Human-Only Internet Vision to Mobile Devices",d:"2026-03-18",c:"Tech Empresarial",p:false},
+  {s:"nvidias-openclaw-a-game-changer-for-security-in-ai",t:"Nvidia's OpenClaw: A Game-Changer for Security in AI",d:"2026-03-17",c:"Tech Empresarial",p:false},
+  {s:"lawyer-warns-about-ai-psychosis-and-mass-casualty-risks",t:"Lawyer Warns About AI Psychosis and Mass Casualty Risks",d:"2026-03-16",c:"IA",p:false},
+  {s:"channel-surfer-watch-youtube-like-its-old-school-cable-tv",t:"Channel Surfer: Watch YouTube Like It's Old-School Cable TV",d:"2026-03-13",c:"Software",p:false},
+  {s:"nuro-tests-autonomous-vehicle-technology-on-tokyos-streets",t:"Nuro Tests Autonomous Vehicle Technology on Tokyo's Streets",d:"2026-03-12",c:"Tec. Emergentes",p:false},
+  {s:"google-and-tesla-are-rethinking-how-we-manage-the-electrical-grid",t:"Google and Tesla Are Rethinking How We Manage the Electrical Grid",d:"2026-03-11",c:"Tendencias",p:false},
+  {s:"iphone-hacking-toolkit-allegedly-linked-to-u-s-military-contractor",t:"iPhone Hacking Toolkit Allegedly Linked to U.S. Military Contractor",d:"2026-03-10",c:"Ciberseguridad",p:false},
+  {s:"fbi-investigates-hack-on-wiretap-and-surveillance-systems",t:"FBI Investigates Hack on Wiretap and Surveillance Systems",d:"2026-03-06",c:"Ciberseguridad",p:false},
+  {s:"alibabas-qwen-tech-lead-steps-down-after-major-ai-push",t:"Alibaba's Qwen Tech Lead Steps Down After Major AI Push",d:"2026-03-04",c:"Tech Empresarial",p:false},
+  {s:"how-stripe-aims-to-turn-ai-costs-into-strategic-investments",t:"How Stripe Aims to Turn AI Costs Into Strategic Investments",d:"2026-03-03",c:"Tendencias",p:false},
+  {s:"openais-agreement-with-the-pentagon-what-it-means-for-the-future-of-ai",t:"OpenAI's Agreement with the Pentagon: What It Means for the Future of AI",d:"2026-03-02",c:"IA",p:false},
+  {s:"jack-dorsey-halves-blocks-workforce-is-your-company-next",t:"Jack Dorsey Halves Block's Workforce: Is Your Company Next?",d:"2026-02-27",c:"Tendencias",p:false},
+  {s:"nvidias-record-breaking-quarter-and-its-implications-for-the-tech-industry",t:"Nvidia's Record-Breaking Quarter and Its Implications for the Tech Industry",d:"2026-02-26",c:"Tech Empresarial",p:false},
+  {s:"multiverse-computings-free-compressed-ai-model-a-game-changer-in-artificial-intelligence",t:"Multiverse Computing's Free Compressed AI Model: A Game-Changer in AI",d:"2026-02-25",c:"IA",p:false},
+  {s:"how-ai-competition-is-redefining-venture-capital-loyalty",t:"How AI Competition is Redefining Venture Capital Loyalty",d:"2026-02-24",c:"IA",p:false},
+  {s:"quantonations-double-sized-second-fund-highlights-confidence-in-quantum-computing",t:"Quantonation's Double-Sized Second Fund Highlights Confidence in Quantum Computing",d:"2026-02-23",c:"Tech Empresarial",p:false},
+  {s:"googles-gemini-pro-breaks-records-with-unmatched-benchmark-scores",t:"Google's Gemini Pro Breaks Records with Unmatched Benchmark Scores",d:"2026-02-20",c:"Tech Empresarial",p:false}
+];
+
+const catColors = {
+  'IA': 'badge-IA',
+  'Tendencias': 'badge-Tendencias',
+  'Tech Empresarial': 'badge-Tech',
+  'Ciberseguridad': 'badge-Cyber',
+  'Tec. Emergentes': 'badge-Tec',
+};
+
+function formatDate(d) {
+  const [y,m,day] = d.split('-');
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  return `${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+}
+
+function badgeClass(cat) {
+  return catColors[cat] || 'badge-default';
+}
+
+let activeFilter = 'all';
+
+function render() {
+  const grid = document.getElementById('grid');
+  const filtered = activeFilter === 'all' ? ARTICLES : ARTICLES.filter(a => a.c === activeFilter);
+
+  grid.innerHTML = filtered.map(a => {
+    const dateStr = formatDate(a.d);
+    const bc = badgeClass(a.c);
+    if (a.p) {
+      return `<a href="/noticias/${a.s}.html" class="news-card rounded-2xl p-6 flex flex-col gap-3 group block">
+        <div class="flex items-center justify-between">
+          <span class="cat-badge ${bc}">${a.c}</span>
+          <span class="text-slate-600 text-xs">${dateStr}</span>
+        </div>
+        <h3 class="text-white font-semibold text-base leading-snug group-hover:text-purple-300 transition-colors line-clamp-3">${a.t}</h3>
+        <span class="text-purple-400 text-sm font-medium mt-auto flex items-center gap-1">Leer articulo <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+      </a>`;
+    } else {
+      return `<div class="news-card no-page rounded-2xl p-6 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="cat-badge ${bc}">${a.c}</span>
+          <span class="text-slate-600 text-xs">${dateStr}</span>
+        </div>
+        <h3 class="text-slate-300 font-semibold text-base leading-snug line-clamp-3">${a.t}</h3>
+        <span class="text-slate-600 text-xs mt-auto">Articulo completo proximamente</span>
+      </div>`;
+    }
+  }).join('');
+
+  document.getElementById('count').textContent = `${filtered.length} articulo${filtered.length !== 1 ? 's' : ''}`;
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-cat]');
+  if (!btn) return;
+  document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.cat;
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

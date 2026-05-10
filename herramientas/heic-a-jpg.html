@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convertir HEIC a JPG Gratis — ByteCode Insight</title>
+  <meta name="description" content="Convierte fotos HEIC de iPhone a JPG o PNG al instante. Gratis, sin registro, todo en tu navegador." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/tools.css" />
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7407504994880729" crossorigin="anonymous"></script></head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-lg btn-primary flex items-center justify-center text-white font-display font-bold text-sm">B</div>
+      <span class="font-display font-semibold text-white tracking-tight">ByteCode<span class="gradient-text">Insight</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <a href="/herramientas/" class="hover:text-white transition-colors" data-i18n="nav.tools">Herramientas</a>
+      <a href="/blog/" class="hover:text-white transition-colors" data-i18n="nav.blog">Blog</a>
+      <a href="/noticias/" class="hover:text-white transition-colors">Noticias</a>
+    </div>
+    <div class="flex items-center gap-2"><span class="lang-toggle-slot"></span><a href="/herramientas/" class="btn-primary text-white text-sm font-medium px-4 py-2 rounded-lg" data-i18n="nav.cta">Ver herramientas</a></div>
+  </div>
+</nav>
+
+<main class="pt-28 pb-16 px-6 grid-bg min-h-screen">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 badge rounded-full px-4 py-1.5 text-sm text-purple-400 mb-5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M3.75 3h16.5A.75.75 0 0121 3.75v13.5a.75.75 0 01-.75.75H3.75a.75.75 0 01-.75-.75V3.75A.75.75 0 013.75 3z" /></svg>
+        <span data-i18n="tool.badge">Herramienta gratuita</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        Convertir <span class="gradient-text">HEIC a JPG</span>
+      </h1>
+      <p class="text-slate-400 text-lg max-w-lg mx-auto" data-i18n="heic.sub">Convierte fotos de iPhone en formato HEIC a JPG o PNG. Sin subir nada a ningun servidor.</p>
+    </div>
+
+    <!-- Tool panel -->
+    <div class="tool-panel rounded-2xl p-8">
+
+      <!-- Drop zone -->
+      <div id="drop-zone" class="border-2 border-dashed border-slate-700 rounded-xl p-10 text-center cursor-pointer hover:border-purple-500 transition-colors mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-600 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
+        <p class="text-slate-300 font-medium mb-1" data-i18n="heic.drop.h">Arrastra tus archivos HEIC aqui</p>
+        <p class="text-slate-500 text-sm mb-4" data-i18n="heic.drop.hint">o haz clic para seleccionar archivos</p>
+        <button id="btn-pick" class="btn-secondary text-white text-sm font-medium px-5 py-2 rounded-lg" data-i18n="heic.pick">Seleccionar HEIC</button>
+        <input id="file-input" type="file" accept=".heic,.heif,image/heic,image/heif" multiple class="hidden" />
+      </div>
+
+      <!-- Options -->
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="heic.format.label">Formato de salida</label>
+          <select id="out-format" class="form-input w-full rounded-xl px-4 py-3">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+        <div id="quality-wrap">
+          <label class="block text-sm font-medium text-slate-300 mb-2" data-i18n="heic.quality.label">Calidad JPG: <span id="quality-val">90</span>%</label>
+          <input id="quality-range" type="range" min="10" max="100" value="90" step="5" class="w-full accent-purple-500 mt-3" />
+        </div>
+      </div>
+
+      <!-- Convert button -->
+      <button id="btn-convert" class="btn-primary w-full text-white font-semibold py-3.5 rounded-xl mb-6 hidden" data-i18n="heic.btn">
+        Convertir archivos
+      </button>
+
+      <!-- Results -->
+      <div id="results" class="space-y-3 hidden">
+        <h3 class="text-white font-semibold text-sm mb-2" data-i18n="heic.results">Archivos convertidos</h3>
+        <div id="file-list" class="space-y-2"></div>
+        <button id="btn-dlall" class="btn-secondary text-white font-medium px-6 py-2.5 rounded-xl flex items-center gap-2 mt-4 hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          <span data-i18n="heic.dlall">Descargar todos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEO -->
+    <div class="mt-12 prose-custom">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">Que es el formato HEIC?</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">HEIC (High Efficiency Image Container) es el formato de imagen que usa Apple por defecto en iPhone desde iOS 11. Ocupa menos espacio que JPG con la misma calidad, pero no es compatible con muchos programas y plataformas.</p>
+      <p class="text-slate-400 leading-relaxed">Esta herramienta convierte tus archivos HEIC directamente en tu navegador, sin enviar nada a ningun servidor. Tus fotos nunca salen de tu dispositivo.</p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <span class="font-display font-semibold text-white">ByteCode<span class="gradient-text">Insight</span></span>
+    <nav class="flex gap-6 text-sm text-slate-500">
+      <a href="/herramientas/" class="hover:text-slate-300 transition-colors">Herramientas</a>
+      <a href="/blog/" class="hover:text-slate-300 transition-colors">Blog</a>
+    </nav>
+    <p class="text-slate-600 text-sm">&copy; 2026 ByteCode Insight</p>
+  </div>
+</footer>
+
+<script>
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+const btnPick = document.getElementById('btn-pick');
+const btnConvert = document.getElementById('btn-convert');
+const btnDlAll = document.getElementById('btn-dlall');
+const outFormat = document.getElementById('out-format');
+const qualityRange = document.getElementById('quality-range');
+const qualityVal = document.getElementById('quality-val');
+const qualityWrap = document.getElementById('quality-wrap');
+const results = document.getElementById('results');
+const fileList = document.getElementById('file-list');
+
+let selectedFiles = [];
+let convertedBlobs = [];
+
+qualityRange.addEventListener('input', () => { qualityVal.textContent = qualityRange.value; });
+outFormat.addEventListener('change', () => {
+  qualityWrap.style.opacity = outFormat.value === 'image/png' ? '0.4' : '1';
+  qualityWrap.style.pointerEvents = outFormat.value === 'image/png' ? 'none' : 'auto';
+});
+
+btnPick.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => handleFiles(Array.from(fileInput.files)));
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-purple-500'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-purple-500'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('border-purple-500');
+  handleFiles(Array.from(e.dataTransfer.files));
+});
+
+function handleFiles(files) {
+  const heic = files.filter(f => f.name.toLowerCase().match(/\.(heic|heif)$/) || f.type === 'image/heic' || f.type === 'image/heif');
+  if (!heic.length) { alert('Selecciona archivos HEIC o HEIF.'); return; }
+  selectedFiles = heic;
+  btnConvert.classList.remove('hidden');
+  btnConvert.textContent = (window.T ? window.T('heic.btn') : 'Convertir archivos') + ' (' + heic.length + ')';
+}
+
+btnConvert.addEventListener('click', async () => {
+  btnConvert.disabled = true;
+  btnConvert.textContent = window.T ? window.T('heic.converting') : 'Convirtiendo...';
+  results.classList.remove('hidden');
+  fileList.innerHTML = '';
+  convertedBlobs = [];
+
+  const fmt = outFormat.value;
+  const quality = parseInt(qualityRange.value) / 100;
+  const ext = fmt === 'image/jpeg' ? 'jpg' : 'png';
+
+  for (const file of selectedFiles) {
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-between bg-slate-800/50 rounded-xl px-4 py-3';
+    const baseName = file.name.replace(/\.(heic|heif)$/i, '');
+    row.innerHTML = '<span class="text-slate-300 text-sm truncate flex-1">' + baseName + '.' + ext + '</span><span class="text-slate-500 text-xs ml-3" id="status-' + baseName + '">Procesando...</span>';
+    fileList.appendChild(row);
+
+    try {
+      const options = { blob: file, toType: fmt };
+      if (fmt === 'image/jpeg') options.quality = quality;
+      const converted = await heic2any(options);
+      const blob = Array.isArray(converted) ? converted[0] : converted;
+      convertedBlobs.push({ blob, name: baseName + '.' + ext });
+
+      const url = URL.createObjectURL(blob);
+      const size = (blob.size / 1024).toFixed(0);
+      const statusEl = document.getElementById('status-' + baseName);
+      const dlLabel = (window.T ? window.T('heic.download') : 'Descargar') + ' - ' + size + ' KB';
+      statusEl.innerHTML = '<a href="' + url + '" download="' + baseName + '.' + ext + '" class="btn-primary text-white text-xs px-3 py-1 rounded-lg">' + dlLabel + '</a>';
+    } catch(err) {
+      const statusEl = document.getElementById('status-' + baseName);
+      if (statusEl) statusEl.textContent = 'Error';
+    }
+  }
+
+  btnConvert.disabled = false;
+  btnConvert.textContent = window.T ? window.T('heic.btn') : 'Convertir archivos';
+  if (convertedBlobs.length > 1) btnDlAll.classList.remove('hidden');
+});
+
+btnDlAll.addEventListener('click', () => {
+  convertedBlobs.forEach(({ blob, name }) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+  });
+});
+</script>
+
+<script src="/js/i18n.js?v=3"></script>
+</body>
+</html>
